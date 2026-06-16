@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard">
+    <aside class="sidebar">
+        <div class="user-box">
+            <div class="avatar">👤</div>
+            <div>
+                <h3 id="userName">Loading...</h3>
+                <p id="userEmail">Checking session...</p>
+            </div>
+        </div>
+
+        <div class="sidebar-actions">
+            <button id="newChatBtn" class="secondary-btn full-width">
+                + New Chat
+            </button>
+
+            <button id="refreshHistoryBtn" class="secondary-btn full-width">
+                Refresh History
+            </button>
+        </div>
+
+        <div class="history-header">
+            <h3>Chat History</h3>
+            <span id="historyCount">0</span>
+        </div>
+
+        <div id="historyList" class="history-list">
+            <p class="muted">No chats yet.</p>
+        </div>
+    </aside>
+
+    <section class="chat-panel">
+        <div class="chat-header">
+            <div>
+                <p class="eyebrow">AI Assistant</p>
+                <h1>Chat with AI</h1>
+            </div>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                Online
+            </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="empty-state">
+                <div class="empty-icon">✨</div>
+                <h2>Ask anything</h2>
+                <p>
+                    Your AI assistant is ready. Try asking about Python,
+                    FastAPI, PostgreSQL, or backend engineering.
+                </p>
+            </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            <textarea
+                id="messageInput"
+                placeholder="Type your message here..."
+                rows="2"
+                required
+            ></textarea>
+
+            <div class="chat-buttons">
+                <button type="button" id="streamBtn" class="secondary-btn">
+                    Stream
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Send
+                </button>
+            </div>
+        </form>
+    </section>
+</section>
+
+<script src="{{ url_for('static', path='/js/chat.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="card-header">
+            <p class="eyebrow">Start your AI journey</p>
+            <h1>Create Account</h1>
+            <p class="subtitle">
+                Register to chat with your AI assistant and save your history.
+            </p>
+        </div>
+
+        <form id="registerForm" class="form">
+            <div class="two-column">
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        placeholder="Ali"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        placeholder="Khan"
+                        required
+                    />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                />
+            </div>
+
+            <button type="submit" class="primary-btn full-width">
+                Create Account
+            </button>
+
+            <p id="message" class="message"></p>
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a href="/login">Login here</a>
+        </p>
+    </div>
+</section>
+
+<script src="{{ url_for('static', path='/js/auth.js') }}"></script>
+{% endblock %}
